@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ee19f8e6fe254254adfdb00a872d1f5, type: 3}
+  m_Name: DSOF_BuildOptions
+  m_EditorClassIdentifier: Assembly-CSharp::DSOF_BuildOptions
+  towerBuildOptionsPrefabList:
+  - {fileID: 9046621407816297263, guid: 209b9e60dcc7d40bab2da20edf646fca, type: 3}
+  - {fileID: 9046621407816297263, guid: 62573d33e0c19432996da827fa1b289c, type: 3}
+  - {fileID: 9046621407816297263, guid: b97067f6db47a431da20c6a1e396a480, type: 3}
+  - {fileID: 9046621407816297263, guid: f551c69239e214137a1420ed39936c9e, type: 3}
+  - {fileID: 9046621407816297263, guid: 855875dcc8218467592f5f18086c8417, type: 3}
+  - {fileID: 9046621407816297263, guid: 806fbbaf9c9754525a56dea90a699faa, type: 3}
+  - {fileID: 9046621407816297263, guid: d3fa386f718f44925bed952145fa318c, type: 3}

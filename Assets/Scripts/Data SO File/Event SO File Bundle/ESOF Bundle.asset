@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54e1d30d842434412b68f37c6fc7e4df, type: 3}
+  m_Name: ESOF Bundle
+  m_EditorClassIdentifier: Assembly-CSharp::DSOF_ESOFBundle
+  enemyEventSOFile: {fileID: 11400000, guid: a3f2038135989442fafc881d39aea754, type: 2}
+  hintEventSOFile: {fileID: 11400000, guid: 3f70f49b7113e4ef193fdaf0809617a8, type: 2}
+  itemEventSOFile: {fileID: 11400000, guid: f36c47eafeb9f40a8b1c2afc66127f43, type: 2}
+  playerEventSOFile: {fileID: 11400000, guid: c397de0e017df4aa096ed7db2ae87496, type: 2}
+  sceneEventSOFile: {fileID: 11400000, guid: 38fe1a502bd3d4917b645186579b711d, type: 2}
+  towerEventSOFile: {fileID: 11400000, guid: 22bafd0b77b694bf4b40edc1c473d0c3, type: 2}
+  uiEventSOFile: {fileID: 11400000, guid: a807a3283346d4b0681af208818d06b4, type: 2}
+  towerExpressionEventSOFile: {fileID: 11400000, guid: f87cc726afc6940b0b1fe7d5982b35e1, type: 2}
+  effectEventSOFile: {fileID: 11400000, guid: 577f5ea1e52304a02bb6a24fcdb83889, type: 2}

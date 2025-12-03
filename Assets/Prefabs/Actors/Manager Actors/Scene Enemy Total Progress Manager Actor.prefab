@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3841586305977987800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3432479988563821816}
+  - component: {fileID: 8542581134050699456}
+  m_Layer: 0
+  m_Name: Scene Enemy Total Progress Manager Actor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3432479988563821816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841586305977987800}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.00632, y: 0, z: -2.53486}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8542581134050699456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841586305977987800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e4b9284bab0481d866688f6c993770, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  sceneEventSOFile: {fileID: 11400000, guid: 38fe1a502bd3d4917b645186579b711d, type: 2}
+  enemyEventSOFile: {fileID: 11400000, guid: a3f2038135989442fafc881d39aea754, type: 2}
+  sceneEnemyTotalProgressParameterSOFile: {fileID: 0}
+  nonAutoStartSpawners: []
+  allEnemiesDefeatedUIPrefab: {fileID: 5973659776046592007, guid: a6da285ec8f1944ca935172a0a5337f2, type: 3}
+  uiCanvas: {fileID: 0}
+  uiCanvasTag: Canvas
+  autoStartNonAutoSpawnersSequence: 1
+  currentEnemyCount: 0
+  totalEnemyCount: 0

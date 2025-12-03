@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6501e8cf0904d4456977ef867a15af23, type: 3}
+  m_Name: Sound Resource
+  m_EditorClassIdentifier: Assembly-CSharp::DSOF_SoundResource
+  bttaleBGMList:
+  - soundName: BattleBGM1
+    audioClip: {fileID: 8300000, guid: 9b43070b4e5714bd4aed3405cfddb149, type: 3}
+    soundType: 0
+  - soundName: BattleBGM2
+    audioClip: {fileID: 8300000, guid: a0894456265654546b1d50b1fe1df4ad, type: 3}
+    soundType: 0
+  - soundName: BattleBGM3
+    audioClip: {fileID: 8300000, guid: 30ed9a6acb7a249dc890f99fffea1773, type: 3}
+    soundType: 0
+  - soundName: BattleBGM4
+    audioClip: {fileID: 8300000, guid: 3e1829b62535845dd9e831e4e7fb0e4a, type: 3}
+    soundType: 0
+  soundEffectList: []
