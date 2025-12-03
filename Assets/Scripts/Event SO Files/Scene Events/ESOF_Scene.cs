@@ -20,4 +20,5 @@ public class ESOF_Scene : ScriptableObject
     public Action AllEnemysOnLevelDefeatedEvent;
     public Action<string> SceneDataRequestEvent;
     public Action<SceneData> SceneDataResponseSendEvent;
+    public Action <bool> SelectMenuToggleEvent;
 }

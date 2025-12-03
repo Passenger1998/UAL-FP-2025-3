@@ -35,6 +35,8 @@ public class B_TowerExpression : MonoBehaviour
     public GameObject TowerRemoveProgressBarPrefab { get => towerRemoveProgressBarPrefab; }
     [SerializeField] protected GameObject towerRemoveProgressBarInstance;
     public GameObject TowerRemoveProgressBarInstance { get => towerRemoveProgressBarInstance; }
+    [SerializeField] protected Vector3 towerRemoveProgressBarScale = new Vector3(0.5f, 0.5f, 0.5f);
+    public Vector3 TowerRemoveProgressBarScale { get => towerRemoveProgressBarScale; }
     [SerializeField] protected GameObject powerToggleNoticePrefab;
     public GameObject PowerToggleNoticePrefab { get => powerToggleNoticePrefab; }
     [SerializeField] protected GameObject powerToggleNoticeInstance;
@@ -362,7 +364,9 @@ public class B_TowerExpression : MonoBehaviour
                 return;
 
             // Instantiate the progress bar prefab and parent to the Canvas (tag="Canvas")
-            towerRemoveProgressBarInstance = Instantiate(towerRemoveProgressBarPrefab);
+                towerRemoveProgressBarInstance = Instantiate(towerRemoveProgressBarPrefab);
+                // Apply configured default scale so the spawned UI has the expected size
+                towerRemoveProgressBarInstance.transform.localScale = towerRemoveProgressBarScale;
             B_UI_TBB_TowerRemoveProgress removeProgressBarBehavior = towerRemoveProgressBarInstance.GetComponent<B_UI_TBB_TowerRemoveProgress>();
             if (removeProgressBarBehavior != null && PSOF_Tower != null)
             {

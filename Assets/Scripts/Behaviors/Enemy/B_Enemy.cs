@@ -195,6 +195,9 @@ public class B_Enemy : MonoBehaviour
         // Apply slow-state speed adjustments each frame
         HandleSlowState();
 
+        // Face the target on the Y axis (if present)
+        FaceTargetYAxis();
+
         // Continuously move toward target
         MoveToTargetPosition();
     }
@@ -224,6 +227,25 @@ public class B_Enemy : MonoBehaviour
                 Debug.LogWarning("[B_Enemy] Cannot move - NavMeshAgent is null on " + gameObject.name);
             }
         }
+    }
+
+    /// <summary>
+    /// Rotates this GameObject so its local Y rotation faces the horizontal
+    /// direction toward `targetObj`. Ignores vertical difference so the
+    /// object only turns around the Y axis.
+    /// </summary>
+    protected virtual void FaceTargetYAxis()
+    {
+        if (targetObj == null) return;
+
+        Vector3 dir = targetObj.transform.position - transform.position;
+        // Ignore vertical difference so we only rotate around Y
+        dir.y = 0f;
+
+        if (dir.sqrMagnitude < 0.0001f) return;
+
+        Quaternion lookRot = Quaternion.LookRotation(dir);
+        transform.rotation = Quaternion.Euler(0f, lookRot.eulerAngles.y, 0f);
     }
     
     #region Event Response Methods
@@ -361,7 +383,7 @@ public class B_Enemy : MonoBehaviour
                 // Add slight random offset to prevent stacking
                 Vector3 randomOffset = new Vector3(
                     Random.Range(-0.5f, 0.5f),
-                    dropPosition.y,
+                    (dropPosition.y - 2f),
                     Random.Range(-0.5f, 0.5f)
                 );
                 

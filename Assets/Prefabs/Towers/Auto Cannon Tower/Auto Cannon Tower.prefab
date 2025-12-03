@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78f34c9c402b948f88a10ffc2b475796, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  esofBundle: {fileID: 0}
+  esofBundle: {fileID: 11400000, guid: 9ff105cd086d24c3c98a21a142909202, type: 2}
   playerESOParameterSO: {fileID: 11400000, guid: c397de0e017df4aa096ed7db2ae87496, type: 2}
   towerExpressionESO: {fileID: 11400000, guid: f87cc726afc6940b0b1fe7d5982b35e1, type: 2}
   esofTower: {fileID: 11400000, guid: 22bafd0b77b694bf4b40edc1c473d0c3, type: 2}

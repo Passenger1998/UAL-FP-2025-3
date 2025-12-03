@@ -20,6 +20,9 @@ public class B_TowerMaterialExpression : MonoBehaviour
     public GameObject TowerBuildProgressBarInstance { get => towerBuildProgressBarInstance; }
     [SerializeField] protected GameObject towerRemoveProgressBarPrefab;
     public GameObject TowerRemoveProgressBarPrefab { get => towerRemoveProgressBarPrefab; }
+    [SerializeField]
+    protected Vector3 towerRemoveProgressBarDefaultScale = new Vector3(0.5f, 0.5f, 0.5f);
+    public Vector3 TowerRemoveProgressBarDefaultScale { get => towerRemoveProgressBarDefaultScale; set => towerRemoveProgressBarDefaultScale = value; }
     [SerializeField] protected GameObject towerRemoveProgressBarInstance;
     public GameObject TowerRemoveProgressBarInstance { get => towerRemoveProgressBarInstance; }
     // Cached canvas references for positioning the UI element
@@ -118,6 +121,8 @@ public class B_TowerMaterialExpression : MonoBehaviour
                 {
                     removeProgressBarScript.TargetTowerMaterialSet(thisTowerMaterial);
                 }
+                // Apply configured default scale to the spawned remove progress bar instance
+                towerRemoveProgressBarInstance.transform.localScale = towerRemoveProgressBarDefaultScale;
                 towerRemoveProgressBarInstance.SetActive(false);
             }
         }

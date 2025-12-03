@@ -2092,7 +2092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 619076839707354950, guid: 845f2066afe7a4f9292914f2aca42139, type: 3}
       propertyPath: playerBuildMaterialCount
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1529240655644049363, guid: 845f2066afe7a4f9292914f2aca42139, type: 3}
       propertyPath: m_LocalPosition.x

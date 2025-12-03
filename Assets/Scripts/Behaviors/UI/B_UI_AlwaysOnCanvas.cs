@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
 using UnityEngine.InputSystem;
@@ -21,10 +22,17 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
     [SerializeField] private GameObject inGameRunningUIObj;
     [SerializeField] private GameObject inGamePausedUIObj;
     [SerializeField] private GameObject playerBuildMenuObj;
+    [SerializeField] private GameObject selectMenuObj;
+    [SerializeField] private GameObject instructionNoticeObj;
+
+    // When the select menu is open we want to prevent certain
+    // sibling info display objects from becoming active.
+    private List<GameObject> blockedInfoObjects = new List<GameObject>();
 
     [Header("Event References")]
     [SerializeField] private ESOF_UI uiEventSOFile;
     [SerializeField] protected ESOF_Player playerEventSOFile;
+    [SerializeField] protected ESOF_Scene sceneEventSOFile;
     
     [Header("Player Parameter Reference")]
     [SerializeField] private PSOF_Player psofPlayerInstance;
@@ -75,6 +83,12 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
         
         // Set initial UI state
         OnUIGameStateChanged(currentUIGameState);
+        // Ensure select menu is hidden at start
+        if (selectMenuObj != null)
+            selectMenuObj.SetActive(false);
+        // Ensure instruction notice is hidden at start
+        if (instructionNoticeObj != null)
+            instructionNoticeObj.SetActive(false);
         // Populate tool state selection display (runs once at start)
         //UpdatePlayerToolStateSelectDisplay();
     }
@@ -84,6 +98,8 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
         if (uiEventSOFile != null)
         {
             uiEventSOFile.UIGameStateChangedEvent += OnUIGameStateChanged;
+            // Listen for instruction toggle events
+            uiEventSOFile.InstructionToggleEvent += OnInstructionToggled;
         }
 
         if (playerEventSOFile != null)
@@ -94,6 +110,10 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
                 playerEventSOFile.PSOFRequestEvent?.Invoke();
             }
         }
+        if (sceneEventSOFile != null)
+        {
+            sceneEventSOFile.SelectMenuToggleEvent += OnSelectMenuToggled;
+        }
     }
 
     private void OnDisable()
@@ -101,11 +121,17 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
         if (uiEventSOFile != null)
         {
             uiEventSOFile.UIGameStateChangedEvent -= OnUIGameStateChanged;
+            // Stop listening for instruction toggle events
+            uiEventSOFile.InstructionToggleEvent -= OnInstructionToggled;
         }
 
         if (playerEventSOFile != null)
         {
             playerEventSOFile.PSOFResponseSendEvent -= OnPlayerParameterReceived;
+        }
+        if (sceneEventSOFile != null)
+        {
+            sceneEventSOFile.SelectMenuToggleEvent -= OnSelectMenuToggled;
         }
     }
 
@@ -119,6 +145,8 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
         UpdatePlayerHealthBar();
         // Update build menu visibility based on the player's current tool
         UpdatePlayerBuildMenuVisibility();
+        // Prevent sibling info displays from becoming active while select menu is open
+        EnforceBlockedInfoDisplays();
     }
 
     /// <summary>
@@ -235,6 +263,79 @@ public class B_UI_AlwaysOnCanvas : MonoBehaviour
 
         bool isBuildTool = psofPlayerInstance.CurrentPlayerToolState == PlayerToolState.BUILD;
         playerBuildMenuObj.SetActive(isBuildTool);
+    }
+
+    /// <summary>
+    /// Response for scene select menu toggle event. Toggles the select menu GameObject active state.
+    /// </summary>
+    /// <param name="isOn">True to show, false to hide.</param>
+    private void OnSelectMenuToggled(bool isOn)
+    {
+        if (selectMenuObj != null)
+        {
+            selectMenuObj.SetActive(isOn);
+            if (isOn)
+                BlockSiblingInfoDisplays();
+            else
+                ClearBlockedInfoDisplays();
+        }
+    }
+
+    // Scan siblings (shared parent with selectMenuObj) for info display components
+    // and make sure they stay inactive while the select menu is active.
+    private void BlockSiblingInfoDisplays()
+    {
+        blockedInfoObjects.Clear();
+        if (selectMenuObj == null)
+            return;
+
+        Transform parent = selectMenuObj.transform.parent != null ? selectMenuObj.transform.parent : selectMenuObj.transform;
+        foreach (Transform child in parent)
+        {
+            if (child == selectMenuObj.transform)
+                continue;
+
+            GameObject go = child.gameObject;
+            if (go.GetComponent<B_UI_EnemyInformationDisplay>() != null || go.GetComponent<B_UI_TowerInformationDisplay>() != null)
+            {
+                // Track for enforcement and immediately deactivate
+                if (!blockedInfoObjects.Contains(go))
+                    blockedInfoObjects.Add(go);
+                if (go.activeSelf)
+                    go.SetActive(false);
+            }
+        }
+    }
+
+    private void ClearBlockedInfoDisplays()
+    {
+        blockedInfoObjects.Clear();
+    }
+
+    // Called every frame while select menu is active to prevent re-activation
+    private void EnforceBlockedInfoDisplays()
+    {
+        if (selectMenuObj == null || !selectMenuObj.activeInHierarchy)
+            return;
+
+        for (int i = 0; i < blockedInfoObjects.Count; i++)
+        {
+            var go = blockedInfoObjects[i];
+            if (go != null && go.activeSelf)
+                go.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Response for UI instruction toggle event. Shows or hides the instruction notice GameObject.
+    /// </summary>
+    /// <param name="isOn">True to show, false to hide.</param>
+    private void OnInstructionToggled(bool isOn)
+    {
+        if (instructionNoticeObj != null)
+        {
+            instructionNoticeObj.SetActive(isOn);
+        }
     }
 
     /// <summary>
